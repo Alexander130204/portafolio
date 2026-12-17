@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
@@ -6,17 +6,21 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Paula Méndez | Content Creator | UGC | Community Manager</title>
+    <title>Paula MÃ©ndez | Content Creator | UGC | Community Manager</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,500&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { corePlugins: { preflight: false } };
+    </script>
     <style>
       :root {
         color-scheme: light;
         /* Paleta Pantone:
-           crema (Vanilla Ice), rosa claro, marrón 18-1019,
-           marrón oscuro 19-0712, amarillo PMS 1345C */
+           crema (Vanilla Ice), rosa claro, marrÃ³n 18-1019,
+           marrÃ³n oscuro 19-0712, amarillo PMS 1345C */
         --bg: #f7efe3;
         --s1: #fbf5ec;
         --s2: #efe2d0;
@@ -341,9 +345,9 @@
         margin-bottom: 20px;
         position: relative;
       }
-      /* línea decorativa entre secciones de video */
+      /* lÃ­nea decorativa entre secciones de video */
       .slide:not(:last-of-type):after {
-        content: "✦ ✦ ✦";
+        content: "âœ¦ âœ¦ âœ¦";
         display: block;
         text-align: center;
         margin-top: 44px;
@@ -451,28 +455,20 @@
       #r1 .g3 > div:nth-child(3) .vid video {
         object-fit: contain;
       }
-      /* Botón de reproducción: el archivo no se descarga hasta que se pide */
+      /* BotÃ³n de reproducciÃ³n: el archivo no se descarga hasta que se pide */
+      /* Botón de play (Tailwind para layout; estilos visuales aquí) */
       .vplay {
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-        border: 0;
-        padding: 0;
-        cursor: pointer;
-        border-radius: inherit;
         background: linear-gradient(
           180deg,
           rgba(0, 0, 0, 0.04),
           rgba(51, 41, 31, 0.38)
         );
-        display: grid;
-        place-items: center;
       }
       .vplay:after {
         content: "";
         width: 54px;
         height: 54px;
-        border-radius: 50%;
+        border-radius: 9999px;
         background: linear-gradient(130deg, #f9d071, #9b8172);
         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
       }
@@ -660,7 +656,7 @@
         justify-content: center;
         margin-top: 22px;
       }
-      /* botón de descarga del plan de servicio */
+      /* botÃ³n de descarga del plan de servicio */
       .btn.dl {
         flex-basis: 100%;
         text-align: center;
@@ -1006,7 +1002,7 @@
       .vid.h:before {
         content: "Video";
       }
-      /* pétalos flotantes */
+      /* pÃ©talos flotantes */
       .pet {
         position: fixed;
         top: -30px;
@@ -1033,20 +1029,20 @@
       <a href="#inicio" class="on"></a><a href="#r1"></a><a href="#r2"></a><a href="#b2"></a><a href="#info"></a>
     </div>
 
-    <!-- 1. PRESENTACIÓN (inicio + biografía juntos) -->
+    <!-- 1. PRESENTACIÃ“N (inicio + biografÃ­a juntos) -->
     <section id="inicio">
       <div class="hero intro">
         <div>
           <span class="tag">Portafolio</span>
           <h1>
             <span><em>Paula</em></span
-            ><span><em>Méndez</em></span>
+            ><span><em>MÃ©ndez</em></span>
           </h1>
           <p class="role">Content Creator | UGC | Community Manager</p>
-          <h2 class="q">¿Quién soy?</h2>
+          <h2 class="q">Â¿QuiÃ©n soy?</h2>
           <p class="b">
             Soy Paula, pero me dicen Pawi. Es un placer, soy Content Creator y
-            Community Manager, apasionada por la creación de fotos y videos para
+            Community Manager, apasionada por la creaciÃ³n de fotos y videos para
             redes sociales. Vivo en Maracaibo, Venezuela y trabajo de forma
             remota y presencial.
           </p>
@@ -1054,27 +1050,27 @@
             Me especializo en contenido para marcas comerciales y personales:
             analizo el tono de tu marca y su estructura para comenzar la parte
             audiovisual. Creo UGC (User Generated Content) y contenido comercial
-            para conectar con los usuarios de tu nicho, generándoles contenido
-            útil y de valor.
+            para conectar con los usuarios de tu nicho, generÃ¡ndoles contenido
+            Ãºtil y de valor.
           </p>
-          <p class="b"><b>¡Vamos a trabajar juntos!</b></p>
-          <a class="btn" href="#info">Mostrar más</a>
+          <p class="b"><b>Â¡Vamos a trabajar juntos!</b></p>
+          <a class="btn" href="#info">Mostrar mÃ¡s</a>
           <div class="social"><a href="https://www.tiktok.com/@bystuchpau" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TT</a><a href="https://www.instagram.com/paulastuch/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a></div>
           <div class="stats">
             <div><b data-n="50" data-p="+">0</b><span>Proyectos</span></div>
             <div><b data-n="20" data-p="+">0</b><span>Marcas</span></div>
-            <div><b data-n="7" data-p="">0</b><span>Años creando</span></div>
+            <div><b data-n="7" data-p="">0</b><span>AÃ±os creando</span></div>
           </div>
         </div>
         <div class="blobwrap">
-          <span class="heart hh1">♥</span><span class="heart hh2">♥</span
-          ><span class="stk k1">✨ UGC</span
-          ><span class="stk k2">🎬 Reels y TikToks</span
-          ><span class="stk k3">📍 Maracaibo</span>
+          <span class="heart hh1">â™¥</span><span class="heart hh2">â™¥</span
+          ><span class="stk k1">âœ¨ UGC</span
+          ><span class="stk k2">ðŸŽ¬ Reels y TikToks</span
+          ><span class="stk k3">ðŸ“ Maracaibo</span>
           <div class="blob">
             <img
               src="perfil.jpg"
-              alt="Paula Méndez"
+              alt="Paula MÃ©ndez"
               width="1005"
               height="1222"
               fetchpriority="high"
@@ -1090,7 +1086,7 @@
       <div class="gtitle rv">
         <span class="tag">Portafolio</span>
         <h2>Redes sociales</h2>
-        <div class="orn">✦ ✦ ✦</div>
+        <div class="orn">âœ¦ âœ¦ âœ¦</div>
       </div>
       <div class="slide rv" id="r1">
         <span class="n">01</span>
@@ -1099,19 +1095,19 @@
         <div class="g3">
           <div>
             <div class="vid">
-              <video data-src="videos/IMG_7843.MP4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
+              <video data-src="videos/IMG_7843.MP4" playsinline preload="none" class="w-full h-full"></video><button class="vplay absolute inset-0 z-[3] grid place-items-center border-0 p-0 cursor-pointer bg-transparent" type="button" aria-label="Reproducir video"></button>
             </div>
             <p class="cap">Marca comercial</p>
           </div>
           <div>
             <div class="vid">
-              <video data-src="videos/IMG_9450.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
+              <video data-src="videos/IMG_9450.mp4" playsinline preload="none" class="w-full h-full"></video><button class="vplay absolute inset-0 z-[3] grid place-items-center border-0 p-0 cursor-pointer bg-transparent" type="button" aria-label="Reproducir video"></button>
             </div>
             <p class="cap">Marca comercial</p>
           </div>
           <div>
             <div class="vid">
-              <video data-src="videos/IMG_9451.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
+              <video data-src="videos/IMG_9451.mp4" playsinline preload="none" class="w-full h-full"></video><button class="vplay absolute inset-0 z-[3] grid place-items-center border-0 p-0 cursor-pointer bg-transparent" type="button" aria-label="Reproducir video"></button>
             </div>
             <p class="cap">Marca comercial</p>
           </div>
@@ -1119,24 +1115,24 @@
       </div>
             <div class="slide rv" id="r2">
         <span class="n">02</span>
-        <h3>Eventos · <i>Marca personal</i></h3>
+        <h3>Eventos Â· <i>Marca personal</i></h3>
         <p class="sub">Lo mejor de cada evento, en video.</p>
         <div class="g3">
           <div>
             <div class="vid">
-              <video data-src="videos/IMG_9447.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
+              <video data-src="videos/IMG_9447.mp4" playsinline preload="none" class="w-full h-full"></video><button class="vplay absolute inset-0 z-[3] grid place-items-center border-0 p-0 cursor-pointer bg-transparent" type="button" aria-label="Reproducir video"></button>
             </div>
             <p class="cap">Marca personal</p>
           </div>
           <div>
             <div class="vid">
-              <video data-src="videos/IMG_9448.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
+              <video data-src="videos/IMG_9448.mp4" playsinline preload="none" class="w-full h-full"></video><button class="vplay absolute inset-0 z-[3] grid place-items-center border-0 p-0 cursor-pointer bg-transparent" type="button" aria-label="Reproducir video"></button>
             </div>
             <p class="cap">Marca personal</p>
           </div>
           <div>
             <div class="vid">
-              <video data-src="videos/IMG_9449.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
+              <video data-src="videos/IMG_9449.mp4" playsinline preload="none" class="w-full h-full"></video><button class="vplay absolute inset-0 z-[3] grid place-items-center border-0 p-0 cursor-pointer bg-transparent" type="button" aria-label="Reproducir video"></button>
             </div>
             <p class="cap">Marca personal</p>
           </div>
@@ -1146,24 +1142,24 @@
       <div class="gtitle rv" style="margin-top: 70px">
         <span class="tag">Portafolio</span>
         <h2>Bodas</h2>
-        <div class="orn">✦ ✦ ✦</div>
+        <div class="orn">âœ¦ âœ¦ âœ¦</div>
       </div>
       <div class="slide rv" id="b2">
         <span class="n">03</span>
         <h3>Videos de <i>bodas</i></h3>
-        <p class="sub">Videos horizontales, más amplios.</p>
+        <p class="sub">Videos horizontales, mÃ¡s amplios.</p>
         <div class="g2">
           <div class="vid h">
-            <video data-src="videos/IMG_9446.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
+            <video data-src="videos/IMG_9446.mp4" playsinline preload="none" class="w-full h-full"></video><button class="vplay absolute inset-0 z-[3] grid place-items-center border-0 p-0 cursor-pointer bg-transparent" type="button" aria-label="Reproducir video"></button>
           </div>
           <div class="vid h">
-            <video data-src="videos/IMG_4912.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
+            <video data-src="videos/IMG_4912.mp4" playsinline preload="none" class="w-full h-full"></video><button class="vplay absolute inset-0 z-[3] grid place-items-center border-0 p-0 cursor-pointer bg-transparent" type="button" aria-label="Reproducir video"></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. INFORMACIÓN -->
+    <!-- 6. INFORMACIÃ“N -->
     <section id="info" style="padding-top: 20px">
       <div class="rv">
         <span class="tag">Servicios</span>
@@ -1171,15 +1167,15 @@
           Enfoques de contenido
         </h2>
         <div class="chips">
-          <span>💄 GRWM</span><span>🍽️ Comida</span><span>📦 Unboxing</span
-          ><span>🛍️ Comercial</span><span>📸 Fotografía UGC</span
-          ><span>🌿 Lifestyle</span><span>💡 Informativo</span
-          ><span>⭐ Reviews</span><span>🥂 Eventos / Eventos corporativos</span>
+          <span>ðŸ’„ GRWM</span><span>ðŸ½ï¸ Comida</span><span>ðŸ“¦ Unboxing</span
+          ><span>ðŸ›ï¸ Comercial</span><span>ðŸ“¸ FotografÃ­a UGC</span
+          ><span>ðŸŒ¿ Lifestyle</span><span>ðŸ’¡ Informativo</span
+          ><span>â­ Reviews</span><span>ðŸ¥‚ Eventos / Eventos corporativos</span>
         </div>
       </div>
     </section>
 
-    <footer>© 2026 Paula Méndez · Maracaibo, Venezuela</footer>
+    <footer>Â© 2026 Paula MÃ©ndez Â· Maracaibo, Venezuela</footer>
 
     <script>
       var io = new IntersectionObserver(
@@ -1202,7 +1198,7 @@
       (function () {
         if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
         var w = document.getElementById("petals"),
-          em = ["✿", "❀", "✦", "❋", "✽"];
+          em = ["âœ¿", "â€", "âœ¦", "â‹", "âœ½"];
         for (var i = 0; i < 14; i++) {
           var s = document.createElement("span");
           s.className = "pet";
@@ -1274,7 +1270,7 @@
       }
 
       // Solo un video puede reproducirse a la vez: al iniciar uno se pausan
-      // los demás, también si se usan los controles nativos del navegador.
+      // los demÃ¡s, tambiÃ©n si se usan los controles nativos del navegador.
       var videoEnReproduccion = null;
       function pausarOtros(actual) {
         document.querySelectorAll(".vid video").forEach(function (otro) {
@@ -1323,7 +1319,7 @@
                 if (e.isIntersecting) {
                   ensureSrc();
                 } else if (!v.paused) {
-                  v.pause(); // dejar de descargar lo que no está a la vista
+                  v.pause(); // dejar de descargar lo que no estÃ¡ a la vista
                 }
               });
             },
@@ -1337,6 +1333,7 @@
     </script>
   </body>
 </html>
+
 
 
 
