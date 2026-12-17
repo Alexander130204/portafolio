@@ -1302,6 +1302,17 @@
             if (p && p.catch) p.catch(function () {});
           });
         }
+        // Al tocar el video en reproducción, pausar/reanudar (no hay controles nativos).
+        v.addEventListener("click", function () {
+          if (v.paused) {
+            pausarOtros(v);
+            ensureSrc();
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            v.pause();
+          }
+        });
         v.addEventListener("play", function () {
           pausarOtros(v);
           videoEnReproduccion = v;
