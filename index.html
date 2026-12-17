@@ -484,8 +484,12 @@
         border-bottom: 9px solid transparent;
         pointer-events: none;
       }
-      .vid.playing .vplay {
+      .vid.started .vplay {
         display: none;
+      }
+      /* Cuando ya inició, dejamos controles nativos para poder adelantar/retroceder */
+      .vid.started video {
+        z-index: 4;
       }
       .vid:hover {
         transform: translateY(-10px) rotate(-0.8deg);
@@ -1298,29 +1302,28 @@
           btn.addEventListener("click", function () {
             pausarOtros(v);
             ensureSrc();
+            v.setAttribute("controls", "");
+            card.classList.add("started");
             var p = v.play();
             if (p && p.catch) p.catch(function () {});
           });
         }
-        // Al tocar el video en reproducción, pausar/reanudar (no hay controles nativos).
-        v.addEventListener("click", function () {
-          if (v.paused) {
-            pausarOtros(v);
-            ensureSrc();
-            var p = v.play();
-            if (p && p.catch) p.catch(function () {});
-          } else {
-            v.pause();
-          }
-        });
         v.addEventListener("play", function () {
           pausarOtros(v);
           videoEnReproduccion = v;
+          v.setAttribute("controls", "");
+          card.classList.add("started");
           card.classList.add("playing");
         });
         v.addEventListener("pause", function () {
           if (videoEnReproduccion === v) videoEnReproduccion = null;
           card.classList.remove("playing");
+        });
+        v.addEventListener("ended", function () {
+          if (videoEnReproduccion === v) videoEnReproduccion = null;
+          card.classList.remove("playing");
+          card.classList.remove("started");
+          v.removeAttribute("controls");
         });
 
         if ("IntersectionObserver" in window) {
