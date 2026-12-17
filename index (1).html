@@ -292,24 +292,18 @@
         animation: fade 1.2s 0.2s both;
       }
       .blob {
-        aspect-ratio: 1;
-        background: linear-gradient(150deg, var(--pink2), var(--green2));
-        display: grid;
-        place-items: center;
-        text-align: center;
-        color: var(--mute);
-        font-size: 14px;
-        border: 2px dashed var(--pink);
-        animation: morph 9s ease-in-out infinite;
+        aspect-ratio: 1005 / 1222;
+        background: var(--pink2);
+        overflow: hidden;
+        border: 5px solid #fff;
+        border-radius: 28px;
+        box-shadow: 0 18px 44px rgba(67, 56, 48, 0.2);
       }
-      @keyframes morph {
-        0%,
-        100% {
-          border-radius: 58% 42% 55% 45%/50% 55% 45% 50%;
-        }
-        50% {
-          border-radius: 42% 58% 45% 55%/55% 45% 55% 45%;
-        }
+      .blob img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
       }
       .heart {
         position: absolute;
@@ -453,6 +447,50 @@
         background: #000;
         z-index: 1;
       }
+      /* Tercer reel: mostrar el cuadro completo sin recortes por arriba */
+      #r1 .g3 > div:nth-child(3) .vid video {
+        object-fit: contain;
+      }
+      /* Botón de reproducción: el archivo no se descarga hasta que se pide */
+      .vplay {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        border-radius: inherit;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.04),
+          rgba(51, 41, 31, 0.38)
+        );
+        display: grid;
+        place-items: center;
+      }
+      .vplay:after {
+        content: "";
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: linear-gradient(130deg, #f9d071, #9b8172);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      }
+      .vplay:before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        top: 50%;
+        transform: translate(-42%, -50%);
+        border-left: 14px solid #fff;
+        border-top: 9px solid transparent;
+        border-bottom: 9px solid transparent;
+        pointer-events: none;
+      }
+      .vid.playing .vplay {
+        display: none;
+      }
       .vid:hover {
         transform: translateY(-10px) rotate(-0.8deg);
         box-shadow: 0 24px 48px rgba(67, 56, 48, 0.3);
@@ -497,12 +535,6 @@
         font-size: 13px;
         margin-top: 10px;
         font-style: italic;
-      }
-      .cap small {
-        display: block;
-        color: var(--mute);
-        font-style: normal;
-        font-size: 11px;
       }
       /* info */
       .chips {
@@ -888,7 +920,7 @@
           <div class="stats">
             <div><b data-n="50" data-p="+">0</b><span>Proyectos</span></div>
             <div><b data-n="20" data-p="+">0</b><span>Marcas</span></div>
-            <div><b data-n="3" data-p="">0</b><span>Años creando</span></div>
+            <div><b data-n="6" data-p="">0</b><span>Años creando</span></div>
           </div>
         </div>
         <div class="blobwrap">
@@ -896,7 +928,16 @@
           ><span class="stk k1">✨ UGC</span
           ><span class="stk k2">🎬 Reels y TikToks</span
           ><span class="stk k3">📍 Maracaibo</span>
-          <div class="blob">📷<br />Tu foto aquí</div>
+          <div class="blob">
+            <img
+              src="perfil.jpg"
+              alt="Paula Méndez"
+              width="1005"
+              height="1222"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -915,21 +956,21 @@
         <div class="g3">
           <div>
             <div class="vid">
-              <video src="videos/IMG_7843.MP4" controls playsinline preload="metadata"></video>
+              <video data-src="videos/IMG_7843.MP4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
             </div>
-            <p class="cap">Marca comercial<small>@usuario</small></p>
+            <p class="cap">Marca comercial</p>
           </div>
           <div>
             <div class="vid">
-              <video src="videos/IMG_9450.mp4" controls playsinline preload="metadata"></video>
+              <video data-src="videos/IMG_9450.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
             </div>
-            <p class="cap">Marca comercial<small>@usuario</small></p>
+            <p class="cap">Marca comercial</p>
           </div>
           <div>
             <div class="vid">
-              <video src="videos/IMG_9451.mp4" controls playsinline preload="metadata"></video>
+              <video data-src="videos/IMG_9451.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
             </div>
-            <p class="cap">Marca comercial<small>@usuario</small></p>
+            <p class="cap">Marca comercial</p>
           </div>
         </div>
       </div>
@@ -940,21 +981,21 @@
         <div class="g3">
           <div>
             <div class="vid">
-              <video src="videos/IMG_9447.mp4" controls playsinline preload="metadata"></video>
+              <video data-src="videos/IMG_9447.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
             </div>
-            <p class="cap">Marca personal<small>@usuario</small></p>
+            <p class="cap">Marca personal</p>
           </div>
           <div>
             <div class="vid">
-              <video src="videos/IMG_9448.mp4" controls playsinline preload="metadata"></video>
+              <video data-src="videos/IMG_9448.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
             </div>
-            <p class="cap">Marca personal<small>@usuario</small></p>
+            <p class="cap">Marca personal</p>
           </div>
           <div>
             <div class="vid">
-              <video src="videos/IMG_9449.mp4" controls playsinline preload="metadata"></video>
+              <video data-src="videos/IMG_9449.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
             </div>
-            <p class="cap">Marca personal<small>@usuario</small></p>
+            <p class="cap">Marca personal</p>
           </div>
         </div>
       </div>
@@ -970,10 +1011,10 @@
         <p class="sub">Videos horizontales, más amplios.</p>
         <div class="g2">
           <div class="vid h">
-            <video src="videos/IMG_9446.mp4" controls playsinline preload="metadata"></video>
+            <video data-src="videos/IMG_9446.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
           </div>
           <div class="vid h">
-            <video src="videos/IMG_4912.mp4" controls playsinline preload="metadata"></video>
+            <video data-src="videos/IMG_4912.mp4" controls playsinline preload="none"></video><button class="vplay" type="button" aria-label="Reproducir video"></button>
           </div>
         </div>
       </div>
@@ -1088,6 +1129,68 @@
           });
         });
       }
+
+      // Solo un video puede reproducirse a la vez: al iniciar uno se pausan
+      // los demás, también si se usan los controles nativos del navegador.
+      var videoEnReproduccion = null;
+      function pausarOtros(actual) {
+        document.querySelectorAll(".vid video").forEach(function (otro) {
+          if (otro !== actual && !otro.paused) otro.pause();
+        });
+      }
+
+      // Carga diferida: el video no se descarga hasta que se acerca a la
+      // pantalla. El navegador pide el archivo por partes (HTTP Range), igual
+      // que un reproductor: solo baja los bytes que va reproduciendo.
+      document.querySelectorAll(".vid").forEach(function (card) {
+        var v = card.querySelector("video");
+        var btn = card.querySelector(".vplay");
+        if (!v) return;
+
+        function ensureSrc() {
+          if (!v.getAttribute("src") && v.dataset.src) {
+            v.preload = "metadata";
+            v.setAttribute("src", v.dataset.src);
+            v.load();
+          }
+        }
+
+        if (btn) {
+          btn.addEventListener("click", function () {
+            pausarOtros(v);
+            ensureSrc();
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          });
+        }
+        v.addEventListener("play", function () {
+          pausarOtros(v);
+          videoEnReproduccion = v;
+          card.classList.add("playing");
+        });
+        v.addEventListener("pause", function () {
+          if (videoEnReproduccion === v) videoEnReproduccion = null;
+          card.classList.remove("playing");
+        });
+
+        if ("IntersectionObserver" in window) {
+          var vio = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                  ensureSrc();
+                } else if (!v.paused) {
+                  v.pause(); // dejar de descargar lo que no está a la vista
+                }
+              });
+            },
+            { rootMargin: "250px" },
+          );
+          vio.observe(card);
+        } else {
+          ensureSrc();
+        }
+      });
     </script>
   </body>
 </html>
