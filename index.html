@@ -138,7 +138,7 @@
         border-color: var(--green);
         transform: scale(1.5);
       }
-      @media (max-width: 760px) {
+      @media (max-width: 900px) {
         .dots {
           display: none;
         }
@@ -694,40 +694,6 @@
         opacity: 1;
         transform: none;
       }
-      @media (max-width: 760px) {
-        section {
-          padding: 46px 16px;
-        }
-        .hero {
-          grid-template-columns: 1fr;
-          min-height: 0;
-          gap: 24px;
-        }
-        .blobwrap {
-          max-width: 280px;
-          margin: auto;
-          width: 100%;
-        }
-        .slide {
-          padding: 28px 16px 22px;
-          border-radius: 28px;
-        }
-        .g3 {
-          display: flex;
-          overflow-x: auto;
-          scroll-snap-type: x mandatory;
-          gap: 14px;
-          padding-bottom: 8px;
-          scrollbar-width: none;
-        }
-        .g3 > div {
-          flex: 0 0 62%;
-          scroll-snap-align: center;
-        }
-        .g2 {
-          grid-template-columns: 1fr;
-        }
-      }
       @media (prefers-reduced-motion: reduce) {
         * {
           animation: none !important;
@@ -762,10 +728,187 @@
         max-width: 540px;
         animation: fade 1s 0.75s both;
       }
-      @media (max-width: 760px) {
+
+      /* ===== Responsive (PC se mantiene igual) ===== */
+      @media (max-width: 1024px) {
+        section {
+          padding: 56px 20px;
+        }
         .intro {
-          padding: 30px 20px;
+          padding: 40px 28px;
+          gap: 28px;
+          grid-template-columns: 1fr;
+        }
+        .blobwrap {
+          max-width: 340px;
+          margin: 0 auto;
+          width: 100%;
+        }
+        .g3 {
+          gap: 18px;
+          max-width: 760px;
+        }
+        .g3 > div:nth-child(1),
+        .g3 > div:nth-child(2),
+        .g3 > div:nth-child(3) {
+          transform: none;
+        }
+        .contact {
+          padding: 44px 24px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        section {
+          padding: 42px 16px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: 0;
+          gap: 22px;
+          text-align: center;
+        }
+        .hero .tag,
+        .hero .btn {
+          align-self: center;
+        }
+        .role {
+          margin-bottom: 18px;
+        }
+        .intro {
+          padding: 28px 20px;
           border-radius: 30px;
+          gap: 22px;
+        }
+        .intro .b {
+          max-width: none;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .social {
+          justify-content: center;
+        }
+        .stats {
+          justify-content: center;
+          gap: 18px;
+        }
+        .stats div {
+          text-align: left;
+        }
+        .blobwrap {
+          max-width: 300px;
+          margin: 0 auto;
+          width: 100%;
+        }
+        .stk {
+          font-size: 11px;
+          padding: 6px 12px;
+        }
+        .k1 { right: 0; top: 10%; }
+        .k2 { left: 0; bottom: 18%; }
+        .k3 { right: 8%; bottom: -4px; }
+        .gtitle {
+          margin-bottom: 24px;
+        }
+        .gtitle h2 {
+          font-size: clamp(30px, 8vw, 44px);
+        }
+        .slide {
+          padding: 24px 6px 18px;
+        }
+        .slide .n {
+          font-size: clamp(64px, 18vw, 100px);
+          right: 0;
+        }
+        .slide .sub {
+          margin-bottom: 20px;
+        }
+        .g3 {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          gap: 14px;
+          padding: 4px 4px 10px;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .g3::-webkit-scrollbar {
+          display: none;
+        }
+        .g3 > div {
+          flex: 0 0 72%;
+          scroll-snap-align: center;
+          transform: none !important;
+        }
+        .g2 {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .chips {
+          gap: 8px;
+        }
+        .chips span {
+          padding: 9px 16px;
+          font-size: 13px;
+        }
+        .contact {
+          padding: 36px 20px;
+          border-radius: 28px;
+          margin-top: 40px;
+        }
+        .contact h2 {
+          font-size: clamp(28px, 7vw, 40px);
+        }
+        .links {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .links .btn {
+          width: 100%;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        section {
+          padding: 34px 14px;
+        }
+        .intro {
+          padding: 24px 16px;
+          border-radius: 24px;
+        }
+        .intro h1 {
+          font-size: clamp(38px, 11vw, 56px);
+        }
+        .hero .btn {
+          width: 100%;
+          text-align: center;
+        }
+        .stats {
+          gap: 14px;
+        }
+        .stats b {
+          font-size: 32px;
+        }
+        .blobwrap {
+          max-width: 260px;
+        }
+        .stk {
+          font-size: 10px;
+          padding: 5px 10px;
+        }
+        .g3 > div {
+          flex-basis: 82%;
+        }
+        .slide h3 {
+          font-size: 24px;
+        }
+        .chips span {
+          padding: 8px 14px;
+          font-size: 12px;
+        }
+        .contact {
+          padding: 30px 16px;
         }
       }
       .glow {
